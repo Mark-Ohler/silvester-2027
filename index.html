@@ -33,6 +33,14 @@ body{height:auto;overflow:visible}
 #radio iframe,#yt{display:block;width:min(100%,640px,120vh);aspect-ratio:16/9;height:auto;min-height:200px;margin:0 auto 14px;border:0;border-radius:12px}
 .spielt #info,.spielt #wahl{display:none}
 body:not(.spielt) #yt,body:not(.spielt) #radio iframe{display:none}
+#frage{box-sizing:border-box;width:min(440px,calc(100vw - 24px));padding:20px;border:1px solid rgb(170 200 255/.3);border-radius:18px;background:#071226;color:#eef3ff}
+#frage::backdrop{background:rgb(0 0 0/.6)}
+#frage h2{margin:0 0 8px;font-size:19px}
+#frage p{margin:0 0 14px;font-size:15px}
+#ja{background:#ffd46e;color:#1d1300;font-weight:700}
+#frage p a,#recht a{display:inline;min-height:0;padding:0;background:none;text-decoration:underline}
+#recht a{display:inline-block;padding:12px}
+#recht{margin:8px 0 0;font-size:14px;color:#c6d3ea}
 #eigen{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px;margin:14px auto 0}
 #eigen label{flex-basis:100%;font-size:14px;color:#c6d3ea}
 #eigen input{flex:1 1 200px;min-width:0;min-height:44px;box-sizing:border-box;padding:10px 14px;font:inherit;font-size:16px;color:inherit;background:rgb(170 200 255/.1);border:1px solid rgb(170 200 255/.4);border-radius:12px}
@@ -61,8 +69,12 @@ body:not(.spielt) #yt,body:not(.spielt) #radio iframe{display:none}
 <div id="radio"><div id="yt"></div><div class="r"><button id="hoch">Zurück zur Uhr</button><button id="weiter2" hidden>Nächster Song</button></div>
 <form id="eigen"><label for="link">Eigene Musik: Link zu einer YouTube-Playlist oder einem Video</label><input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="YouTube-Link einfügen"><button>Abspielen</button></form>
 <p id="meldung" role="status"></p>
-<div class="r" id="eigenes" hidden><button id="teilen">Link mit meiner Musik kopieren</button><button id="standard">Zurück zur Partymusik</button></div></div>
+<div class="r" id="eigenes" hidden><button id="teilen">Link mit meiner Musik kopieren</button><button id="standard">Zurück zur Partymusik</button></div>
+<p id="recht"><a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></p></div>
+<dialog id="frage" aria-labelledby="fragetitel"><h2 id="fragetitel">Musik von YouTube laden?</h2>
+<p>Dabei gehen Daten wie deine IP-Adresse an Google, auch in die USA, und YouTube kann Cookies setzen. Deine Zustimmung merkt sich dieses Gerät. Du kannst sie jederzeit unter <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a> widerrufen.</p>
+<div class="r"><button id="ja">Zustimmen und starten</button><button id="nein">Abbrechen</button></div></dialog>
 <script src="daten.js"></script>
-<script src="show.js?v=5"></script>
-<script src="radio.js?v=5"></script>
+<script src="show.js?v=6"></script>
+<script src="radio.js?v=6"></script>
 </body></html>

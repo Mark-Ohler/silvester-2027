@@ -37,7 +37,12 @@ function laden(n){
 const letzter=()=>LISTEN()[nr].video||p.getPlaylistIndex()>=songs().length-1;
 const naechste=()=>{if(letzter())laden(nr+1);else p.nextVideo();};
 const eigeneKaputt=()=>{melde('Dein Link lässt sich hier nicht abspielen. Vielleicht ist er privat oder YouTube erlaubt ihn nur in der eigenen App. Es läuft die Partymusik.');merken(null);laden(0);};
+// Ohne Zustimmung wird nichts von YouTube geladen
+let zugestimmt=false;try{zugestimmt=localStorage.getItem('youtube-ok')==='1';}catch{}
+$('ja').onclick=()=>{zugestimmt=true;try{localStorage.setItem('youtube-ok','1');}catch{}$('frage').close();start();};
+$('nein').onclick=()=>$('frage').close();
 function start(){
+  if(!zugestimmt){if(!$('frage').open)$('frage').showModal();return;}
   window.TONAN();an=true;zeig(true);runter();
   if(p){if(bereit&&!imShow(window.SHOWZEIT()))p.playVideo();return;}
   window.onYouTubeIframeAPIReady=()=>{p=new YT.Player('yt',{playerVars:{playsinline:1,rel:0,origin:location.origin},events:{

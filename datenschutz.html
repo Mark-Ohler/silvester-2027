@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Datenschutz – Silvester-Countdown 2027</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="schrift.css">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#02060f;color:#dfe8fa;font:500 16px/1.6 Nye,system-ui,sans-serif}
+main{max-width:66ch;margin:0 auto;padding:32px 18px 64px}
+h1{font-size:28px;line-height:1.2;color:#fff}h2{margin:32px 0 6px;font-size:19px;color:#ffd46e}
+a{color:#9cc8ff}p{margin:8px 0;overflow-wrap:anywhere}
+button{font:inherit;color:#1d1300;background:#ffd46e;border:0;border-radius:12px;min-height:44px;padding:10px 16px;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style></head><body><main>
+<p><a href="./">Zurück zum Countdown</a></p>
+<h1>Datenschutz</h1>
+<p>Diese Seite ist ein privates Silvesterprojekt ohne Werbung und ohne eigene Besucherstatistik.</p>
+<h2>Verantwortlich und Kontakt</h2>
+<p>Verantwortlich ist der Inhaber des GitHub-Kontos <a href="https://github.com/Mark-Ohler" rel="noopener">Mark-Ohler</a>. Kontakt über <a href="https://github.com/Mark-Ohler/silvester-2027/issues" rel="noopener">die Nachrichtenseite des Projekts</a>. Achtung: Nachrichten dort sind öffentlich lesbar, bitte keine persönlichen Daten hineinschreiben.</p>
+<h2>Aufruf der Seite (GitHub Pages)</h2>
+<p>Die Seite liegt bei GitHub Pages, einem Dienst der GitHub, Inc. in den USA. Beim Aufruf erhält GitHub technisch notwendige Daten, vor allem deine IP-Adresse, und speichert sie nach eigenen Angaben aus Sicherheitsgründen. Rechtsgrundlage ist das berechtigte Interesse, die Seite sicher auszuliefern (Art. 6 Abs. 1 Buchst. f DSGVO). Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+<h2>Musik von YouTube</h2>
+<p>YouTube wird erst geladen, wenn du im Hinweisfenster zustimmst. Dann verbindet sich dein Gerät mit YouTube, einem Dienst der Google Ireland Limited. Google erhält dabei unter anderem deine IP-Adresse und Angaben zu Gerät und abgespielten Titeln, kann Cookies setzen und Daten auch in den USA verarbeiten. Bist du bei Google angemeldet, kann Google das deinem Konto zuordnen. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 Buchst. a DSGVO, § 25 Abs. 1 TDDDG). Mehr dazu in der <a href="https://policies.google.com/privacy?hl=de" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+<h2>Spotify</h2>
+<p>Der Knopf „Musik bei Spotify“ ist ein einfacher Link. Erst wenn du ihn antippst, öffnet sich Spotify, und es gelten die Regeln von Spotify.</p>
+<h2>Speicher auf deinem Gerät</h2>
+<p>Die Seite merkt sich nur auf deinem Gerät, ob du YouTube zugestimmt hast und welche eigene Playlist oder welches Video du ausgewählt hast. Diese Angaben bleiben gespeichert, bis du sie löschst. Der Betreiber der Seite erhält sie nicht.</p>
+<h2>Einwilligung widerrufen</h2>
+<p>Du kannst deine Zustimmung jederzeit für die Zukunft widerrufen. Der Knopf löscht Zustimmung und Musikauswahl auf diesem Gerät. Ist der Countdown noch geöffnet, lade ihn danach neu. Cookies von YouTube löschst du in den Einstellungen deines Browsers.</p>
+<p><button id="weg">Zustimmung widerrufen</button></p><p id="ok" role="status"></p>
+<h2>Deine Rechte</h2>
+<p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
+<p>Stand: 31. Dezember 2026</p>
+</main>
+<script>document.getElementById('weg').onclick=()=>{let t='Erledigt. Zustimmung und Musikauswahl sind gelöscht.';try{localStorage.removeItem('youtube-ok');localStorage.removeItem('musik');}catch{t='Dein Browser erlaubt hier keinen Zugriff auf den Speicher. Es ist nichts gespeichert.';}document.getElementById('ok').textContent=t;};</script>
+</body></html>

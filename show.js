@@ -104,14 +104,14 @@ prog('ende',VQ,FQ+LICHT+`uniform sampler2D a,te,tv;uniform vec4 uO;uniform float
  if(p.y>480.){float y=clamp((p.y-480.)/1800.,.001,.3328),X=p.x/1920.;float k=texture(tv,vec2(X,y+2./3.)).r;k=smoothstep(.04,.96,k);if(k>0.){vec3 al=texture(tv,vec2(X,y)).rgb;al*=al;q=mix(q,al*(lit(qu(texture(tv,vec2(X,y+1./3.)).rgb,1.5),s,.12)*.85+uAm*.7),k);}}
  q=(q+uFl)*1.12;q=clamp(q*(2.51*q+.03)/(q*(2.43*q+.59)+.14),0.,1.);q=pow(q,vec3(1./2.2));q+=(fract(sin(dot(gl_FragCoord.xy+uSeed,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;o=vec4(q,1);}`);
 }
-let RS=1,nah=true,W=0,H=0,vx,vy,vw,vh,SH=0,KX,K,Z={},halb,guete=1,bilder={},LIN;
+let nah=true,W=0,H=0,vx,vy,vw,vh,SH,KX,K,Z={},halb,guete=1,bilder={},LIN;
 const ziel=(n,w,h,mip)=>{w=max(2,w|0);h=max(2,h|0);if(Z[n]){gl.deleteTexture(Z[n].t);gl.deleteFramebuffer(Z[n].f);}const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);const lv=mip?floor(Math.log2(max(w,h)))+1:1;gl.texStorage2D(gl.TEXTURE_2D,lv,halb?gl.RGBA16F:gl.RGBA8,w,h);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);Z[n]={t,f,w,h};};
 function groesse(){
   const cw=innerWidth,ch=innerHeight,dpr=min(devicePixelRatio||1,2),s=min(1,sqrt(2.1e6*guete/(cw*ch*dpr*dpr)));W=max(2,cw*dpr*s|0);H=max(2,ch*dpr*s|0);cv.width=W;cv.height=H;
   const a=W/H;if(a>=16/9){vw=1920;vh=1920/a;vx=vy=0;}else{vw=max(nah?860:1240,1080*a);vh=vw/a;vx=960-vw/2;vy=1080-vh;}
-  if(!SH)SH=vy*.42;KX=min(1,vw/1920+.03);K=W/vw;const hs_=760-vy,ph=H*hs_/vh;ziel('sky',W,ph);ziel('oben',W,ph,true);ziel('q',vw/4,hs_/4);ziel('q_',vw/4,hs_/4);ziel('s',vw/16,hs_/16);ziel('s_',vw/16,hs_/16);ziel('lo',vw/10,hs_/10);}
+  SH=vy*.42;KX=min(1,vw/1920+.03);K=W/vw;const hs_=760-vy,ph=H*hs_/vh;ziel('sky',W,ph);ziel('oben',W,ph,true);ziel('q',vw/4,hs_/4);ziel('q_',vw/4,hs_/4);ziel('s',vw/16,hs_/16);ziel('s_',vw/16,hs_/16);ziel('lo',vw/10,hs_/10);}
 const an=(n,z,v)=>{const p=P[n];gl.useProgram(p.p);if(z!==undefined){gl.bindFramebuffer(gl.FRAMEBUFFER,z?z.f:null);gl.viewport(0,0,z?z.w:W,z?z.h:H);}if(v)gl.uniform4f(p.u.uV,...v);return p.u;};
 const tex=(u,i,t)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(u,i);};
 const quad=()=>gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
@@ -129,12 +129,12 @@ function schrift(s,gr,ge,zellen){const id=s+gr+ge;let e=texte.get(id);if(e){retu
   if(zellen){let p=0;for(const z of s){const b=(z==':'?.288:.644)*gr*2;x.fillText(z,p+b/2,c.height/2-(z==':'?gr*.15:0));p+=b;}}else x.fillText(s,c.width/2,c.height/2);
   const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   e={t,b:br,h:gr*1.3};texte.set(id,e);if(texte.size>40){const k=texte.keys().next().value;gl.deleteTexture(texte.get(k).t);texte.delete(k);}return e;}
-const text=(v,s,gr,ge,y,c,al,zellen)=>{if(al<=0)return;const e=schrift(s,gr,ge,zellen),u=an('text',undefined,v);gl.uniform4f(u.uR,960-e.b*RS/2,345+(y-345)*RS+SH-e.h*RS/2,e.b*RS,e.h*RS);gl.uniform4f(u.uC,c[0],c[1],c[2],al);tex(u.a,0,e.t);quad();};
+const text=(v,s,gr,ge,y,c,al,zellen)=>{if(al<=0)return;const e=schrift(s,gr,ge,zellen),u=an('text',undefined,v);gl.uniform4f(u.uR,960-e.b/2,y+SH-e.h/2,e.b,e.h);gl.uniform4f(u.uC,c[0],c[1],c[2],al);tex(u.a,0,e.t);quad();};
 
 // ---------- Szene ----------
 const zwei=n=>String(n).padStart(2,'0');
 const sitz=(i,t)=>{const r=i/60|0,a=-PI/2+(i%60)*2*PI/60,b=t>240?1+.012*exp(-fr(t)*5)*sm(240,285,t):1,R=(178+r*33)*b;return[960+R*cos(a),345+SH+R*sin(a)];};
-const kreis=(R,i,n)=>{R*=RS;const a=-PI/2+i*2*PI/n;return[960+R*cos(a),345+SH+R*sin(a)];};
+const kreis=(R,i,n)=>{const a=-PI/2+i*2*PI/n;return[960+R*cos(a),345+SH+R*sin(a)];};
 function flug(i,a,X,Y,c){const h=START[hs(i+5)%START.length],hx=960+(h[0]-960)*KX;for(let j=0;j<20;j++){const u=cl((a-j*.028)/6),e=u*u*(3-2*u),sw=sin(u*PI)*(rn(i,8)-.5)*260;dot(hx+(X-hx)*e+sw,h[1]+(Y-h[1])*(.55*u+.45*e),j?1.2:2.3,mix(GOLD,c,e*e),(j?.32:1.7)*(1-j/20)*sm(0,.05,u));}}
 function ankunft(X,Y,c,b,i){if(b>=.8)return;for(let q=0;q<8;q++){const n=q*PI/4+i;dot(X+cos(n)*b*32,Y+sin(n)*b*32,1,c,.9*(1-b/.8));}}
 // Wartezeit: Sternenuhr zeigt die echte Uhrzeit (aussen Sekunden, dann Minuten, innen Stunden)
@@ -142,7 +142,7 @@ function warten(t){
   const aus=1-sm(-1,.8,t),d=new Date(Date.now()+versatz),h=d.getHours(),m=d.getMinutes(),sek=mod(t,60),n=floor(t);
   for(let i=0;i<60;i++){const[X,Y]=kreis(310,i,60),b=sek-i;if(b>=0&&(b>0||i))dot(X,Y,2.1+1.5*exp(-b*3),RC[4],aus*(.95+.2*sin(t*1.7+i*1.3)+3.5*exp(-b*3.5)));else dot(X,Y,.95,SIL,.12*aus);
     if(b>=0)ankunft(X,Y,RC[4],b,i);
-    if(sek<1.2&&n>-50000){const q=sek/1.2,a=-PI/2+i*PI/30,R=(310+120*q*(2-q))*RS;dot(960+cos(a)*R,345+SH+sin(a)*R+30*q*q,1.8,RC[4],aus*1.1*(1-q));}
+    if(sek<1.2&&n>-50000){const q=sek/1.2,a=-PI/2+i*PI/30,R=310+120*q*(2-q);dot(960+cos(a)*R,345+SH+sin(a)*R+30*q*q,1.8,RC[4],aus*1.1*(1-q));}
     const[U,V]=kreis(277,i,60),neu=i==m?exp(-sek*1.5)*3:0;dot(U,V,i<=m?2.1:.95,i<=m?RC[1]:SIL,aus*(i<=m?.9+.2*sin(t*1.3+i)+neu:.12));}
   for(let i=0;i<24;i++){const[X,Y]=kreis(244,i,24),s=i<=h;dot(X,Y,s?2.7:1.1,s?RC[2]:SIL,aus*(s?1.15+.2*sin(t+i*2):.14));}
   for(let q=1;q<=6;q++){const ar=n+q;if(ar>0)continue;const s=mod(ar,60),[X,Y]=kreis(310,s,60);flug(ar&0xffff,t-(ar-6),X,Y,RC[4]);}
@@ -152,17 +152,9 @@ function gruss(t){ // zu jeder vollen Minute ein kleiner Salut, zur vollen Stund
   const k=floor((t+3)/60);if(MINI.k!==k){const l=[],gross=mod(k,60)==0,n=gross?44:3+k%2;for(let i=0;i<abs(n);i++){const s=i%2?1:-1,p=PAL[mod(k+(gross?i>>3:0),6)],r=rn(i,k+3e6);l.push({t:k*60+(gross?i*.42:i*.55),x:960+s*(640+240*rn(i,k+1e6)),y:170+170*rn(i,k+2e6),R:130+70*rn(i,k+4e6),ty:gross?(r<.3?1:r<.45?3:r<.6?2:r<.7?4:0):mod(k,4)==0?3:i%2,a:p[i%4],b:p[(i+1)%4],s:hs(k*97+i+1e6)>>>1,h:rn(i,k+5e6)});}l.forEach(s=>s.L=DAUER(s.ty));MINI={k,l};}
   return MINI.l;}
 const SCHRIFT=t=>t<340||(t>362&&t<384)||(t>446&&t<466)||(t>518&&t<556);
-// Im Hochformat weicht die Uhr dem YouTube-Player nach unten aus
-let platzZeit=0;
-function platz(){
-  const n=performance.now(),k=platzZeit?1-exp(-min(200,n-platzZeit)/260):1;platzZeit=n;let zs=vy*.42,zr=1;const r=$('radio');
-  if(r&&!r.hidden&&r.className!='pause'&&innerWidth<innerHeight){const e=innerWidth/vw,o=vy+(r.getBoundingClientRect().bottom+8)/e;zr=cl((595-o)/620,.6,1);const m=o+310*zr-345;if(m>zs)zs=m;else zr=1;}
-  if(alt!==vh){alt=vh;SH=zs;RS=zr;}SH+=(zs-SH)*k;RS+=(zr-RS)*k;if(abs(zr-RS)<.001)RS=zr;
-}
-let alt=0;
 const NACH=t=>t<600?t:336+(t-600)%224;
 function bild(tw){
-  const n_=tw<299.8;if(n_!==nah){nah=n_;groesse();} platz(); // Zoomwechsel im Hochformat passiert im Dunkeln
+  const n_=tw<299.8;if(n_!==nah){nah=n_;groesse();} // Zoomwechsel im Hochformat passiert im Dunkeln
   const t=NACH(tw),V=[vx,vy,vw,760-vy],full=[vx,vy,vw,vh];
   const schwarz=t<300?sm(299.45,299.78,t):0,dim=1-.85*schwarz,win=1-schwarz,licht=[];np=0;
   // --- Punkte sammeln ---

@@ -26,7 +26,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd46e;outline-offset:2p
 #titel{display:flex;gap:8px;align-items:center;padding:8px 6px 8px 12px;font-size:13px;line-height:1.3}
 #titel span{flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #titel button{padding:6px 10px;font-size:13px;min-height:44px}
-@media(max-aspect-ratio:1/1){#radio{right:auto;left:50%;transform:translateX(-50%)}}
+@media(max-aspect-ratio:1/1){#radio{top:calc(8px + env(safe-area-inset-top));right:auto;left:50%;transform:translateX(-50%)}
+.spielt #info,.spielt #spotify{display:none}
+.spielt #pult{width:calc(100vw - 24px);padding:8px}
+.spielt #pult button{font-size:14px;padding:8px 11px}}
 [hidden]{display:none!important}
 </style></head><body>
 <canvas id="c" aria-hidden="true"></canvas>
@@ -43,6 +46,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #ffd46e;outline-offset:2p
  <p id="info">Ton einmal antippen und die Seite offen lassen. Um 23:55 Uhr startet die Show von allein.</p>
 </div>
 <script src="daten.js"></script>
-<script src="show.js"></script>
-<script src="radio.js"></script>
+<script src="show.js?v=2"></script>
+<script src="radio.js?v=2"></script>
 </body></html>

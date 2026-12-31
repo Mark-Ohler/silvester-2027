@@ -19,12 +19,12 @@ function start(){
     onError:()=>{if(++fehler>25){$('lied').textContent='YouTube spielt hier nichts ab. Bitte Spotify nutzen.';return;}setTimeout(naechste,400);}}});};
   const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{$('lied').textContent='YouTube ist nicht erreichbar.';};document.head.append(s);
 }
-$('youtube').onclick=()=>{if(!an)return start();an=false;if(bereit)p.pauseVideo();$('radio').hidden=true;$('youtube').textContent='Musik starten (YouTube)';};
+$('youtube').onclick=()=>{if(!an)return start();an=false;if(bereit)p.pauseVideo();$('radio').hidden=true;document.body.className='';$('youtube').textContent='Musik starten (YouTube)';};
 $('weiter').onclick=()=>{if(bereit)naechste();};
 setInterval(()=>{if(!bereit||!an)return;const t=window.SHOWZEIT(),still=imShow(t);
   if(still){if(!ruhe||p.getPlayerState()===1)p.pauseVideo();}
   else{if(ruhe){p.setVolume(100);p.playVideo();}else if(t>-9&&t<0)p.setVolume(Math.max(0,Math.round((-1-t)*12.5)));}
-  ruhe=still;$('radio').className=still?'pause':'';
+  ruhe=still;$('radio').className=still?'pause':'';document.body.className=still?'':'spielt';
   const d=p.getVideoData&&p.getVideoData();if(d&&d.title&&fehler<=25)$('lied').textContent=d.title;
 },250);
 }

@@ -31,7 +31,14 @@ body{height:auto;overflow:visible}
 @media(min-aspect-ratio:1/1){#lied{max-width:25vw}}
 #radio{position:relative;box-sizing:border-box;padding:16px 12px calc(20px + env(safe-area-inset-bottom));background:rgb(3 10 24/.88);text-align:center}
 #radio iframe,#yt{display:block;width:min(100%,640px,120vh);aspect-ratio:16/9;height:auto;min-height:200px;margin:0 auto 14px;border:0;border-radius:12px}
-.spielt #info{display:none}
+.spielt #info,.spielt #wahl{display:none}
+body:not(.spielt) #yt,body:not(.spielt) #radio iframe{display:none}
+#eigen{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px;margin:14px auto 0}
+#eigen label{flex-basis:100%;font-size:14px;color:#c6d3ea}
+#eigen input{flex:1 1 200px;min-width:0;min-height:44px;box-sizing:border-box;padding:10px 14px;font:inherit;font-size:16px;color:inherit;background:rgb(170 200 255/.1);border:1px solid rgb(170 200 255/.4);border-radius:12px}
+#eigen input::placeholder{color:#a9b9d6}
+#eigen input:focus-visible{outline:3px solid #ffd46e;outline-offset:2px}
+#meldung{min-height:1.4em;margin:10px auto;max-width:46ch;font-size:14px;color:#ffe2a0}
 [hidden]{display:none!important}
 </style></head><body>
 <canvas id="c" aria-hidden="true"></canvas>
@@ -43,6 +50,7 @@ body{height:auto;overflow:visible}
   <button id="ton" disabled>Ton lädt …</button>
   <a id="spotify" target="_blank" rel="noopener" href="https://open.spotify.com/playlist/5ROvkLzOmJisJhIkk4u0vv">Musik bei Spotify</a>
   <button id="youtube">Musik starten (YouTube)</button>
+  <button id="wahl">Eigene Musik</button>
   <button id="weiter" hidden>Nächster Song</button>
   <button id="voll">Vollbild</button>
   <button id="test">Mitternacht testen</button>
@@ -50,8 +58,11 @@ body{height:auto;overflow:visible}
  <p id="info">Ton einmal antippen und die Seite offen lassen. Um 23:55 Uhr startet die Show von allein.</p>
 </div>
 </div>
-<div id="radio" hidden><div id="yt"></div><div class="r"><button id="hoch">Zurück zur Uhr</button><button id="weiter2">Nächster Song</button></div></div>
+<div id="radio"><div id="yt"></div><div class="r"><button id="hoch">Zurück zur Uhr</button><button id="weiter2" hidden>Nächster Song</button></div>
+<form id="eigen"><label for="link">Eigene Musik: Link zu einer YouTube-Playlist oder einem Video</label><input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="YouTube-Link einfügen"><button>Abspielen</button></form>
+<p id="meldung" role="status"></p>
+<div class="r" id="eigenes" hidden><button id="teilen">Link mit meiner Musik kopieren</button><button id="standard">Zurück zur Partymusik</button></div></div>
 <script src="daten.js"></script>
-<script src="show.js?v=4"></script>
-<script src="radio.js?v=4"></script>
+<script src="show.js?v=5"></script>
+<script src="radio.js?v=5"></script>
 </body></html>

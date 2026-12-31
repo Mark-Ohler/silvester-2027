@@ -130,7 +130,17 @@ function schrift(s,gr,ge,zellen){const id=s+gr+ge;let e=texte.get(id);if(e){retu
   if(zellen){let p=0;for(const z of s){const b=(z==':'?.288:.644)*gr*2;x.fillText(z,p+b/2,c.height/2-(z==':'?gr*.15:0));p+=b;}}else x.fillText(s,c.width/2,c.height/2);
   const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   e={t,b:br,h:gr*1.3};texte.set(id,e);if(texte.size>40){const k=texte.keys().next().value;gl.deleteTexture(texte.get(k).t);texte.delete(k);}return e;}
-const text=(v,s,gr,ge,y,c,al,zellen)=>{if(al<=0)return;const e=schrift(s,gr,ge,zellen),u=an('text',undefined,v);gl.uniform4f(u.uR,960-e.b/2,y+SH-e.h/2,e.b,e.h);gl.uniform4f(u.uC,c[0],c[1],c[2],al);tex(u.a,0,e.t);quad();};
+// Schrift liegt scharf in voller Bildschirmaufloesung ueber dem Bild; in der Szene bleibt sie fuer Spiegelung und Schein
+const sv=$('schrift'),sx=sv.getContext('2d');let zeilen=[],stand='';
+const farbe=c=>c.map(x=>{x*=1.12;return Math.round(255*pow(cl(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14)),1/2.2));}).join();
+function scharfzeichnen(){
+  const d=min(devicePixelRatio||1,3),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d),neu=w+'x'+h+'|'+vx+'|'+vy+'|'+vw+JSON.stringify(zeilen);
+  if(neu!==stand){stand=neu;if(sv.width!==w||sv.height!==h){sv.width=w;sv.height=h;}else sx.clearRect(0,0,w,h);const e=w/vw;sx.textBaseline='middle';sx.textAlign='center';
+    for(const[s,gr,ge,y,c,al,zellen]of zeilen){sx.font=`${ge} ${gr*e}px Nye,system-ui,sans-serif`;sx.fillStyle=`rgba(${farbe(c)},${al})`;const X=(960-vx)*e,Y=(y+SH-vy)*e;
+      if(zellen){const br=z=>(z==':'?.288:.644)*gr*e;let x=X-[...s].reduce((a,z)=>a+br(z),0)/2;for(const z of s){sx.fillText(z,x+br(z)/2,Y-(z==':'?gr*e*.075:0));x+=br(z);}}else sx.fillText(s,X,Y);}}
+  zeilen=[];
+}
+const text=(v,s,gr,ge,y,c,al,zellen)=>{if(al<=0)return;zeilen.push([s,gr,ge,+y.toFixed(2),c.map(x=>+x.toFixed(2)),+al.toFixed(3),!!zellen]);al*=.6;const e=schrift(s,gr,ge,zellen),u=an('text',undefined,v);gl.uniform4f(u.uR,960-e.b/2,y+SH-e.h/2,e.b,e.h);gl.uniform4f(u.uC,c[0],c[1],c[2],al);tex(u.a,0,e.t);quad();};
 
 // ---------- Szene ----------
 const zwei=n=>String(n).padStart(2,'0');
@@ -236,6 +246,7 @@ function bild(tw){
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,Z.oben.t);gl.generateMipmap(gl.TEXTURE_2D);
   u=an('ende',null,full);beleuchten(u);tex(u.a,0,Z.oben.t);tex(u.te,1,bilder.eis);tex(u.tv,2,bilder.vorn);gl.uniform4f(u.uO,vx,vy,vw,760-vy);gl.uniform1f(u.uK,K);gl.uniform1f(u.uSeed,fr(t)*61);
   const beb=!ruhig&&tw>=300&&tw<301.6?11*exp(-(t-300)*2.8):0;gl.uniform2f(u.uB,beb*sin(t*71),beb*cos(t*93));gl.uniform1f(u.uFl,!ruhig&&tw>=300&&tw<302?1.6*exp(-(t-300)*11):0);quad();
+  scharfzeichnen();
   // Schneeflocken
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);const sl=[.3*dim+sum*kk*.02,.36*dim+sum*kk*.02,.42*dim+sum*kk*.02];
   for(let i=0;i<150;i++){const z=.4+rn(i,90);dot(vx-40+mod(rn(i,92)*(vw+80)+t*9*z+sin(t*.6+i)*18,vw+80),vy-10+mod(rn(i,91)*(vh+20)+t*34*z,vh+20),1.1*z+.5,sl,z);}

@@ -31,6 +31,9 @@ body{height:auto;overflow:visible}
 @media(min-aspect-ratio:1/1){#lied{max-width:25vw}}
 #radio{position:relative;box-sizing:border-box;padding:16px 12px calc(20px + env(safe-area-inset-bottom));background:rgb(3 10 24/.88);text-align:center}
 #radio iframe,#yt{display:block;width:min(100%,640px,120vh);aspect-ratio:16/9;height:auto;min-height:200px;margin:0 auto 14px;border:0;border-radius:12px}
+#lied{transition:opacity .5s}
+.ruhig,.ruhig *{cursor:none}
+.ruhig #lied{opacity:0;pointer-events:none}
 .spielt #info,.spielt #wahl{display:none}
 body:not(.spielt) #yt,body:not(.spielt) #radio iframe{display:none}
 #frage{box-sizing:border-box;width:min(440px,calc(100vw - 24px));padding:20px;border:1px solid rgb(170 200 255/.3);border-radius:18px;background:#071226;color:#eef3ff}
@@ -75,6 +78,6 @@ body:not(.spielt) #yt,body:not(.spielt) #radio iframe{display:none}
 <p>Dabei gehen Daten wie deine IP-Adresse an Google, auch in die USA, und YouTube kann Cookies setzen. Deine Zustimmung merkt sich dieses Gerät. Du kannst sie jederzeit unter <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a> widerrufen.</p>
 <div class="r"><button id="ja">Zustimmen und starten</button><button id="nein">Abbrechen</button></div></dialog>
 <script src="daten.js"></script>
-<script src="show.js?v=6"></script>
-<script src="radio.js?v=6"></script>
+<script src="show.js?v=7"></script>
+<script src="radio.js?v=7"></script>
 </body></html>

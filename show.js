@@ -256,9 +256,16 @@ const knopf=()=>{const b=$('ton');b.disabled=!ton.src;b.className=scharf?'an':''
 async function wach(){try{const l=await navigator.wakeLock.request('screen');l.addEventListener('release',()=>{});}catch{}}
 async function einschalten(){if(!ton.src)return;scharf=true;wach();const t=jetzt();if(t<0||t>=599){ton.muted=true;try{await ton.play();ton.pause();}catch{}ton.muted=false;}else klang();knopf();}
 $('ton').onclick=()=>{if(scharf){scharf=false;ton.pause();knopf();}else einschalten();};
-$('voll').onclick=async()=>{wach();try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$('info').textContent='Vollbild geht auf diesem Gerät nicht. Quer halten hilft.';}};
+// Vollbild: nur die Uhr. Knoepfe, Songtitel und Mauszeiger verschwinden, bis man die Maus bewegt oder tippt.
+const wurzel=document.documentElement;let ersatz=false;
+const istVoll=()=>!!document.fullscreenElement||ersatz;
+const vollStand=()=>{wurzel.classList.toggle('voll',istVoll());$('voll').textContent=istVoll()?'Vollbild beenden':'Vollbild';zeigen();};
+document.addEventListener('fullscreenchange',vollStand);
+$('voll').onclick=async()=>{wach();$('voll').blur();scrollTo(0,0);
+  if(istVoll()){ersatz=false;if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{});return vollStand();}
+  try{await wurzel.requestFullscreen({navigationUI:'hide'});}catch{ersatz=true;}vollStand();}; // z. B. iPhone: wenigstens alles ausblenden
 $('test').onclick=()=>{if(versatz)versatz=0;else{versatz=ZIEL-15500-Date.now();if(!scharf){scharf=true;wach();}}ton.pause();sperre=0;klang();knopf();};
-let ruhe;const pult=$('pult'),zeigen=()=>{pult.className='';clearTimeout(ruhe);ruhe=setTimeout(()=>{if(scharf&&!pult.matches(':focus-within:has(:focus-visible)'))pult.className='weg';},5000);};
+let ruhe;const pult=$('pult'),zeigen=()=>{pult.className='';wurzel.classList.remove('ruhig');clearTimeout(ruhe);ruhe=setTimeout(()=>{const v=istVoll();if((v||scharf)&&!pult.matches(':focus-within:has(:focus-visible)')){pult.className='weg';if(v&&scrollY<20)wurzel.classList.add('ruhig');}},istVoll()?2500:5000);};
 for(const e of['pointermove','pointerdown','keydown'])addEventListener(e,zeigen,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){klang();if(scharf)wach();}});
 setInterval(()=>{if(versatz&&jetzt()>345){versatz=0;ton.pause();}klang();knopf();},250);
